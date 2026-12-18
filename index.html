@@ -175,6 +175,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 }
 @media (hover:none){ #keys{display:none!important} }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#egg{margin:62vh auto 10px;text-align:center;opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
+#egg.in{opacity:1;transform:none}
+#egg figure{margin:0 auto;display:inline-block;position:relative;background:#f2f0e6;padding:12px 12px 16px;transform:rotate(-2.2deg);box-shadow:0 10px 30px rgba(0,0,0,.7);max-width:min(78vw,300px)}
+#egg img{display:block;width:100%;height:auto;filter:contrast(1.04)}
+#egg figure:before{content:"";position:absolute;top:-13px;left:50%;width:84px;height:26px;margin-left:-42px;background:rgba(255,210,58,.55);transform:rotate(3deg)}
+#egg p{margin:22px 0 0;font:700 clamp(24px,6vw,32px)/1.1 "Marker Felt","Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;color:var(--paper);transform:rotate(-1.5deg)}
+#egg small{display:block;margin-top:8px;font:14px "Marker Felt","Segoe Print","Bradley Hand",cursive;opacity:.55}
+@media (min-width:640px){#egg figure{max-width:340px}}
 </style>
 </head>
 <body>
@@ -226,6 +235,12 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
   </section>
   <section id="chromCard"><b>Modo cromático</b>toca cualquier nota y te digo cuál es y cuánto le falta</section>
   </div></div>
+
+  <section id="egg" aria-label="Inspirado en mi guitarra">
+    <figure><img src="guitarra.jpg" alt="Dibujo de mi guitarra pintada con marcador blanco sobre negro" loading="lazy" decoding="async"></figure>
+    <p>Inspirado en mi guitarra</p>
+    <small>✕ hecho a mano ✕</small>
+  </section>
 </main>
 
 <div id="sheetBg"></div>
@@ -833,6 +848,11 @@ buildDoodles(); placeTile(); buildHero(); refreshUI(); sizeCanvas();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 if(!navigator.mediaDevices||window.isSecureContext===false){ micUnavailable(); }
 requestAnimationFrame(frame);
+</script>
+<script>
+(function(){var e=document.getElementById('egg');if(!e)return;
+if(!('IntersectionObserver' in window)){e.className='in';return}
+new IntersectionObserver(function(a,o){if(a[0].isIntersecting){e.className='in';o.disconnect()}},{threshold:.25}).observe(e)})();
 </script>
 </body>
 </html>
