@@ -34,9 +34,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 .hand{font-family:var(--hand)}
 
 /* fondo: garabatos de marcador */
-#bg{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
-#grain{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;pointer-events:none;opacity:.22;background-size:200px 200px}
-#vig{position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.6) 100%)}
+#bg{will-change:transform;transform:translateZ(0);position:fixed;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#grain{will-change:transform;transform:translateZ(0);position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;pointer-events:none;opacity:.22;background-size:200px 200px}
+#vig{will-change:transform;transform:translateZ(0);position:fixed;left:0;top:0;right:0;bottom:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 35%,rgba(0,0,0,.6) 100%)}
 
 #app{position:relative;z-index:2;max-width:460px;margin:0 auto;padding:calc(8px + env(safe-area-inset-top)) 14px calc(110px + env(safe-area-inset-bottom))}
 @media (min-width:900px),(orientation:landscape) and (max-height:520px){#app{padding-bottom:30px}}
@@ -175,20 +175,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
 }
 @media (hover:none){ #keys{display:none!important} }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-
-#egg{margin:62vh auto 10px;text-align:center;opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s ease}
-#egg.in{opacity:1;transform:none}
-#egg .gt{position:relative;width:min(88vw,380px);margin:0 auto;aspect-ratio:360/520}
-#egg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#egg figure{position:absolute;left:25%;top:43%;width:49%;margin:0;background:#f2f0e6;padding:2.6% 2.6% 3.4%;transform:rotate(-7deg);box-shadow:0 8px 22px rgba(0,0,0,.75)}
-#egg img{display:block;width:100%;height:auto}
-#egg .tp{position:absolute;width:34%;height:7%;background:rgba(255,210,58,.62);box-shadow:0 1px 3px rgba(0,0,0,.4)}
-#egg .t1{top:-4.5%;left:-12%;transform:rotate(-38deg)}
-#egg .t2{top:-4%;right:-13%;transform:rotate(31deg)}
-#egg .t3{bottom:-3%;left:30%;width:28%;transform:rotate(-5deg);opacity:.85}
-#egg p{margin:14px 0 0;font:700 clamp(24px,6vw,32px)/1.1 "Marker Felt","Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;color:var(--paper);transform:rotate(-1.5deg)}
-#egg small{display:block;margin-top:8px;font:14px "Marker Felt","Segoe Print","Bradley Hand",cursive;opacity:.55}
-@media (min-width:640px){#egg .gt{width:430px}}
 </style>
 </head>
 <body>
@@ -240,26 +226,6 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;paddin
   </section>
   <section id="chromCard"><b>Modo cromático</b>toca cualquier nota y te digo cuál es y cuánto le falta</section>
   </div></div>
-
-  <section id="egg" aria-label="Inspirado en mi guitarra">
-    <div class="gt">
-      <svg viewBox="0 0 360 520" fill="none" stroke="#f2f0e6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-<defs><filter id="wob" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="1" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs>
-<g filter="url(#wob)" stroke-width="4.2">
-<path d="M158 0V172M202 0V172"/><path d="M164 0V172M170 0V172M176 0V172M182 0V172M188 0V172M194 0V172" stroke-width="1.6" opacity=".8"/>
-<path d="M156 40h48M156 72h48M156 108h48M156 146h48" stroke-width="2.4" opacity=".7"/>
-<path id="body" d="M158 172C112 172 84 200 96 246C102 272 60 292 46 340C30 404 70 492 180 494C292 492 336 412 316 342C300 292 262 272 264 246C266 218 238 190 202 172"/>
-<path d="M162 176C124 180 102 204 112 244M205 176C236 190 252 214 250 244" stroke-width="2" opacity=".55"/>
-<circle cx="180" cy="270" r="58" stroke-width="3.4"/><circle cx="180" cy="270" r="48" stroke-width="2" opacity=".7"/><circle cx="180" cy="270" r="66" stroke-width="2" opacity=".45"/>
-<path d="M112 420c20-14 116-14 136 0c-4 18-120 18-136 0z" stroke-width="3.4"/>
-<path d="M164 172V420M172 172V420M180 172V420M188 172V420M196 172V420" stroke-width="1.5" opacity=".7"/>
-<path d="M92 90l10 18-18-6zM268 70l-8 16 17-4z" stroke-width="2.4" opacity=".7"/>
-</g></svg>
-      <figure><i class="tp t1"></i><i class="tp t2"></i><img src="guitarra.jpg" alt="Dibujo de mi guitarra pintada con marcador blanco sobre negro" loading="lazy" decoding="async"><i class="tp t3"></i></figure>
-    </div>
-    <p>Inspirado en mi guitarra</p>
-    <small>✕ hecho a mano ✕</small>
-  </section>
 </main>
 
 <div id="sheetBg"></div>
@@ -490,18 +456,20 @@ function buildHero(){
   $('zone').setAttribute('d','M'+f1(a[0])+' '+f1(a[1])+' A116 116 0 0 1 '+f1(b[0])+' '+f1(b[1]));
 }
 let lastNoteTxt='', lastOct='', lastCents='';
+let lastHo=-1,lastCol='',lastZo=-1,lastNeedle=NaN;
 function drawHero(){
   const sh=showing(), live=measuring();
   const hero=$('hero');
   const cls='hero '+(sh?(live?'live':'hold'):'idle');
   if(hero.className!==cls) hero.className=cls;
   const col=COL[sh?stState:'idle'];
-  hero.style.setProperty('--st',col);
-  $('zone').setAttribute('opacity',(sh&&stState==='ok')?.95:.5);
+  if(col!==lastCol){ hero.style.setProperty('--st',col); lastCol=col; }
+  const zo=(sh&&stState==='ok')?.95:.5; if(zo!==lastZo){ $('zone').setAttribute('opacity',zo); lastZo=zo; }
   const target=sh?Math.max(-50,Math.min(50,cur.cents)):0;
-  needle+=(target-needle)*0.22;
+  const nowT=performance.now(), dt=Math.min(64,nowT-(drawHero.t||nowT)); drawHero.t=nowT;
+  needle+=(target-needle)*(1-Math.pow(0.78,dt/16.7));
   if(Math.abs(needle-target)<0.02) needle=target;
-  $('pick').setAttribute('transform','rotate('+(angR(needle)*180/Math.PI).toFixed(2)+' '+HX+' '+HY+')');
+  if(needle!==lastNeedle){ lastNeedle=needle; $('pick').setAttribute('transform','rotate('+(angR(needle)*180/Math.PI).toFixed(2)+' '+HX+' '+HY+')'); }
   let nm='–', oc='', ce='';
   if(sh){ nm=nameOf(cur.midi); oc=String(octOf(cur.midi)); ce=Math.abs(cur.cents)>200?'':(Math.abs(cur.cents)<0.5?'0':(cur.cents>0?'+':'−')+Math.abs(cur.cents).toFixed(0)); }
   else if(lock>=0&&tuning()){ nm=nameOf(tuning().n[lock]); oc=String(octOf(tuning().n[lock])); }
@@ -516,7 +484,7 @@ function drawHero(){
     hint=ac>200?'muy lejos… ¿otra cuerda?':stState==='ok'?'¡así!':stState==='near'?(cur.cents<0?'casi… sube un poco':'casi… baja un poco'):(cur.cents<0?'sube ↑':'baja ↓');
   }
   if(hint!==lastHint){ $('hint').textContent=hint; lastHint=hint; }
-  $('hint').style.opacity=(sh&&!live)?.6:1;
+  const ho=(sh&&!live)?.6:1; if(ho!==lastHo){ $('hint').style.opacity=ho; lastHo=ho; }
 }
 
 /* ================= Cabezal (SVG) ================= */
@@ -856,6 +824,7 @@ document.addEventListener('keydown',function(e){
 /* ================= Bucle ================= */
 function frame(now){
   requestAnimationFrame(frame);
+  if(document.hidden) return;
   if(running&&now-lastAn>32){ lastAn=now; try{analyze()}catch(e){} }
   if(running&&cur.f>0&&since()>=HOLD){ cur.f=0; cur.idx=-1; stState='idle'; recent=[]; headSig=''; renderHead(); }
   else if(running&&cur.f>0&&since()>=450&&headSig.indexOf('|1|0|')<0){ headSig=''; renderHead(); }
@@ -867,11 +836,6 @@ buildDoodles(); placeTile(); buildHero(); refreshUI(); sizeCanvas();
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
 if(!navigator.mediaDevices||window.isSecureContext===false){ micUnavailable(); }
 requestAnimationFrame(frame);
-</script>
-<script>
-(function(){var e=document.getElementById('egg');if(!e)return;
-if(!('IntersectionObserver' in window)){e.className='in';return}
-new IntersectionObserver(function(a,o){if(a[0].isIntersecting){e.className='in';o.disconnect()}},{threshold:.25}).observe(e)})();
 </script>
 </body>
 </html>
